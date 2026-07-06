@@ -7,7 +7,7 @@ const rules = {
   "no-duplicate-tags": noDuplicateTags,
   "no-internal-action-imports": noInternalActionImports,
   "no-unused-constants": noUnusedConstants,
-  "prevent-duplicate-titles": preventDuplicatedTitles
+  "prevent-duplicate-titles": preventDuplicatedTitles,
 };
 
 export default { rules };

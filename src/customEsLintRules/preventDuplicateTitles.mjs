@@ -5,7 +5,11 @@ import path from "path";
 const createRule = ESLintUtils.RuleCreator(() => "");
 
 // File to store global title state across ESLint runs
-const TITLES_CACHE_FILE = path.join(process.cwd(), "output", ".eslint-titles-cache.json");
+const TITLES_CACHE_FILE = path.join(
+  process.cwd(),
+  "output",
+  ".eslint-titles-cache.json",
+);
 
 // Function to read existing titles from cache
 function readTitlesCache() {
@@ -38,13 +42,15 @@ export default createRule({
     type: "problem",
     docs: {
       description: "Disallow duplicate test titles across files",
-      recommended: true
+      recommended: true,
     },
     messages: {
-      duplicateTitle: "Title '{{title}}' is duplicated. First occurrence in '{{file}}').",
-      duplicateTitleInFile: "Title '{{title}}' is already used in this file at line {{line}}."
+      duplicateTitle:
+        "Title '{{title}}' is duplicated. First occurrence in '{{file}}').",
+      duplicateTitleInFile:
+        "Title '{{title}}' is already used in this file at line {{line}}.",
     },
-    schema: []
+    schema: [],
   },
 
   defaultOptions: [],
@@ -96,8 +102,8 @@ export default createRule({
             messageId: "duplicateTitleInFile",
             data: {
               title,
-              line: currentFileTitles.get(titleKey).line
-            }
+              line: currentFileTitles.get(titleKey).line,
+            },
           });
           return;
         }
@@ -110,8 +116,8 @@ export default createRule({
             messageId: "duplicateTitle",
             data: {
               title,
-              file: existing.filePath
-            }
+              file: existing.filePath,
+            },
           });
           return;
         }
@@ -119,11 +125,11 @@ export default createRule({
         // Store this title in current file tracking
         currentFileTitles.set(titleKey, {
           filePath: currentFileName,
-          line: node.loc.start.line
+          line: node.loc.start.line,
         });
-      }
+      },
     };
-  }
+  },
 });
 
 /**
@@ -138,7 +144,11 @@ function isTestFunction(node) {
     const object = node.callee.object;
     const property = node.callee.property;
 
-    if (object?.type === "Identifier" && object.name === "test" && property?.type === "Identifier") {
+    if (
+      object?.type === "Identifier" &&
+      object.name === "test" &&
+      property?.type === "Identifier"
+    ) {
       return ["only", "skip", "fixme", "fail"].includes(property.name);
     }
   }
@@ -154,7 +164,11 @@ function isDescribeFunction(node) {
     const object = node.callee.object;
     const property = node.callee.property;
 
-    if (object?.type === "Identifier" && object.name === "test" && property?.type === "Identifier") {
+    if (
+      object?.type === "Identifier" &&
+      object.name === "test" &&
+      property?.type === "Identifier"
+    ) {
       return ["describe"].includes(property.name);
     }
   }

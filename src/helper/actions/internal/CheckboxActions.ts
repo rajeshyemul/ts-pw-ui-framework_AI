@@ -1,7 +1,7 @@
-import { expect, Locator, Page } from '@playwright/test';
-import { PageActions } from '../PageActions';
-import { LocatorFactory } from '../LocatorFactory';
-import { Logger } from '@helper/logger/Logger';
+import { expect, Locator, Page } from "@playwright/test";
+import { PageActions } from "../PageActions";
+import { LocatorFactory } from "../LocatorFactory";
+import { Logger } from "@helper/logger/Logger";
 
 /**
  * CheckboxActions - Checkbox interaction utilities.
@@ -25,7 +25,7 @@ export class CheckboxActions {
    */
   public async check(input: string | Locator): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
-    Logger.info('Checking checkbox');
+    Logger.info("Checking checkbox");
     await locator.check();
   }
 
@@ -34,7 +34,7 @@ export class CheckboxActions {
    */
   public async uncheck(input: string | Locator): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
-    Logger.info('Unchecking checkbox');
+    Logger.info("Unchecking checkbox");
     await locator.uncheck();
   }
 
@@ -46,10 +46,10 @@ export class CheckboxActions {
     const isChecked = await this.isChecked(input);
 
     if (isChecked) {
-      Logger.info('Toggling: Unchecking checkbox');
+      Logger.info("Toggling: Unchecking checkbox");
       await locator.uncheck();
     } else {
-      Logger.info('Toggling: Checking checkbox');
+      Logger.info("Toggling: Checking checkbox");
       await locator.check();
     }
   }
@@ -67,14 +67,17 @@ export class CheckboxActions {
   /**
    * Set checkbox to specific state
    */
-  public async setChecked(input: string | Locator, checked: boolean): Promise<void> {
+  public async setChecked(
+    input: string | Locator,
+    checked: boolean,
+  ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
 
     if (checked) {
-      Logger.info('Setting checkbox to checked');
+      Logger.info("Setting checkbox to checked");
       await locator.check();
     } else {
-      Logger.info('Setting checkbox to unchecked');
+      Logger.info("Setting checkbox to unchecked");
       await locator.uncheck();
     }
   }
@@ -82,18 +85,24 @@ export class CheckboxActions {
   /**
    * Wait for checkbox to be checked
    */
-  public async waitForChecked(input: string | Locator, timeout: number = 30000): Promise<void> {
+  public async waitForChecked(
+    input: string | Locator,
+    timeout: number = 30000,
+  ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
-    Logger.info('Waiting for checkbox to be checked');
+    Logger.info("Waiting for checkbox to be checked");
     await expect(locator).toBeChecked({ timeout });
   }
 
   /**
    * Wait for checkbox to be unchecked
    */
-  public async waitForUnchecked(input: string | Locator, timeout: number = 30000): Promise<void> {
+  public async waitForUnchecked(
+    input: string | Locator,
+    timeout: number = 30000,
+  ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
-    Logger.info('Waiting for checkbox to be unchecked');
+    Logger.info("Waiting for checkbox to be unchecked");
     await expect(locator).not.toBeChecked({ timeout });
   }
 
@@ -103,12 +112,14 @@ export class CheckboxActions {
   public async waitForOption(
     input: string | Locator,
     optionText: string,
-    timeout: number = 30000
+    timeout: number = 30000,
   ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
     Logger.info(`Waiting for option: ${optionText}`);
 
-    await expect(locator.locator('option', { hasText: optionText })).toBeAttached({ timeout });
+    await expect(
+      locator.locator("option", { hasText: optionText }),
+    ).toBeAttached({ timeout });
   }
 
   /**
@@ -117,11 +128,11 @@ export class CheckboxActions {
   public async waitForOptionCount(
     input: string | Locator,
     count: number,
-    timeout: number = 30000
+    timeout: number = 30000,
   ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
     Logger.info(`Waiting for ${count} options`);
 
-    await expect(locator.locator('option')).toHaveCount(count, { timeout });
+    await expect(locator.locator("option")).toHaveCount(count, { timeout });
   }
 }

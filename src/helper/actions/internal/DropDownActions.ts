@@ -1,7 +1,7 @@
-import { Locator, Page } from '@playwright/test';
-import { PageActions } from '../PageActions';
-import { LocatorFactory } from '../LocatorFactory';
-import { Logger } from '@helper/logger/Logger';
+import { Locator, Page } from "@playwright/test";
+import { PageActions } from "../PageActions";
+import { LocatorFactory } from "../LocatorFactory";
+import { Logger } from "@helper/logger/Logger";
 
 /**
  * DropDownActions - Dropdown and select interaction utilities.
@@ -20,7 +20,10 @@ export class DropDownActions {
   /**
    * Select option by value
    */
-  public async selectByValue(input: string | Locator, value: string): Promise<void> {
+  public async selectByValue(
+    input: string | Locator,
+    value: string,
+  ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
     Logger.info(`Selecting option by value: ${value}`);
     await locator.selectOption({ value });
@@ -29,7 +32,10 @@ export class DropDownActions {
   /**
    * Select option by label (visible text)
    */
-  public async selectByLabel(input: string | Locator, label: string): Promise<void> {
+  public async selectByLabel(
+    input: string | Locator,
+    label: string,
+  ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
     Logger.info(`Selecting option by label: ${label}`);
     await locator.selectOption({ label });
@@ -38,7 +44,10 @@ export class DropDownActions {
   /**
    * Select option by index
    */
-  public async selectByIndex(input: string | Locator, index: number): Promise<void> {
+  public async selectByIndex(
+    input: string | Locator,
+    index: number,
+  ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
     Logger.info(`Selecting option by index: ${index}`);
     await locator.selectOption({ index });
@@ -47,9 +56,12 @@ export class DropDownActions {
   /**
    * Select multiple options
    */
-  public async selectMultiple(input: string | Locator, values: string[]): Promise<void> {
+  public async selectMultiple(
+    input: string | Locator,
+    values: string[],
+  ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
-    Logger.info(`Selecting multiple options: ${values.join(', ')}`);
+    Logger.info(`Selecting multiple options: ${values.join(", ")}`);
     await locator.selectOption(values);
   }
 
@@ -68,10 +80,10 @@ export class DropDownActions {
    */
   public async getSelectedText(input: string | Locator): Promise<string> {
     const locator = LocatorFactory.getLocator(this.page, input);
-    const selectedOption = locator.locator('option:checked');
+    const selectedOption = locator.locator("option:checked");
     const text = await selectedOption.textContent();
     Logger.info(`Selected text: ${text}`);
-    return text?.trim() || '';
+    return text?.trim() || "";
   }
 
   /**
@@ -79,8 +91,8 @@ export class DropDownActions {
    */
   public async getAllOptions(input: string | Locator): Promise<string[]> {
     const locator = LocatorFactory.getLocator(this.page, input);
-    const options = await locator.locator('option').allTextContents();
-    Logger.info(`All options: ${options.join(', ')}`);
+    const options = await locator.locator("option").allTextContents();
+    Logger.info(`All options: ${options.join(", ")}`);
     return options;
   }
 
@@ -89,22 +101,25 @@ export class DropDownActions {
    */
   public async getAllOptionValues(input: string | Locator): Promise<string[]> {
     const locator = LocatorFactory.getLocator(this.page, input);
-    const options = await locator.locator('option').all();
-    
+    const options = await locator.locator("option").all();
+
     const values: string[] = [];
     for (const option of options) {
-      const value = await option.getAttribute('value');
+      const value = await option.getAttribute("value");
       if (value) values.push(value);
     }
-    
-    Logger.info(`All option values: ${values.join(', ')}`);
+
+    Logger.info(`All option values: ${values.join(", ")}`);
     return values;
   }
 
   /**
    * Check if dropdown has specific option
    */
-  public async hasOption(input: string | Locator, optionText: string): Promise<boolean> {
+  public async hasOption(
+    input: string | Locator,
+    optionText: string,
+  ): Promise<boolean> {
     const options = await this.getAllOptions(input);
     const hasIt = options.includes(optionText);
     Logger.info(`Dropdown has option "${optionText}": ${hasIt}`);

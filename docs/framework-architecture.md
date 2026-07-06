@@ -121,6 +121,7 @@ Main file:
 - `src/config/ConfigManager.ts`
 
 `ConfigManager` is the single source of truth for environment values.
+It loads `.env` through `dotenv` when the configuration module is imported, so local and CI runs use the same configuration access path.
 
 It manages:
 
@@ -133,8 +134,15 @@ It manages:
 - CI mode
 - admin username
 - admin password
+- optional Playwright browser install path, when supplied through environment variables
 
 Tests and page objects should not read `process.env` directly when a `ConfigManager` method exists. Centralizing configuration prevents duplicated defaults and inconsistent runtime behavior.
+
+The example tests in this repository target `https://automationintesting.online`. If a local `.env` points `UI_BASE_URL` or `BASE_URL` to another application, run the sample validation with an explicit override:
+
+```bash
+UI_BASE_URL=https://automationintesting.online npx playwright test --reporter=list
+```
 
 ---
 
@@ -204,6 +212,8 @@ Page objects own page-specific behavior:
 - access to action, wait, and assertion helpers
 
 Selectors live outside page objects under `src/support/locators`. This makes selector updates smaller and keeps page classes focused on behavior.
+
+Locator constants should be specific enough for Playwright strict mode. Prefer semantic or scoped selectors such as `h2:has-text("Our Rooms")`, roles, labels, test IDs, or stable form selectors over broad text selectors when the same text can appear multiple times on the page.
 
 ---
 
@@ -328,10 +338,31 @@ Reporting outputs include:
 - framework logs
 
 `StepRunner` gives framework actions readable report steps. Page methods should use business-readable step names so failures are easier to understand.
+When `logResult` is enabled, `StepRunner` logs only meaningful returned values and skips `undefined` results from void workflow steps.
 
 ---
 
-## 12. Adding A New Page
+## 12. Static Analysis Standards
+
+Main files:
+
+- `eslint.config.mjs`
+- `src/customEsLintRules`
+
+The framework uses ESLint, TypeScript strict mode, Prettier, and custom framework rules.
+
+Custom rules enforce:
+
+- no duplicate test titles
+- no duplicate tags
+- no direct imports from internal action helper classes
+- no unused page locators under `src/support/locators`
+
+Shared constants under `src/support/constants` are reusable framework catalogs and are intentionally exempt from the unused-locator rule. Do not add arbitrary values there; add a constant only when it represents a reusable framework concept, runtime path, configuration value, or shared domain value.
+
+---
+
+## 13. Adding A New Page
 
 1. Add selectors under `src/support/locators`.
 2. Create a page class under `src/pages`.
@@ -361,11 +392,12 @@ export class ExamplePage extends BasePage {
 
 ---
 
-## 13. Quality Gate
+## 14. Quality Gate
 
 Before opening a pull request or sharing framework changes, run:
 
 ```bash
+npx prettier --check .
 npm run type-check
 npm run lint
 ```
@@ -374,4 +406,16 @@ For a browser smoke check, run:
 
 ```bash
 npm run test:smoke
+```
+
+For the repository sample tests, use the sample base URL explicitly when your local `.env` targets another application:
+
+```bash
+UI_BASE_URL=https://automationintesting.online npx playwright test --reporter=list
+```
+
+If `PLAYWRIGHT_BROWSERS_PATH=0` is set, install browsers into the project-local Playwright path:
+
+```bash
+PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install
 ```

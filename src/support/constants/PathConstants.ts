@@ -1,9 +1,9 @@
 export class PathConstants {
-  static readonly FOLDER_VIDEOS = './videos/';
-  static readonly FOLDER_SCREENSHOTS = './screenshots/';
+  static readonly FOLDER_VIDEOS = "./videos/";
+  static readonly FOLDER_SCREENSHOTS = "./screenshots/";
 
-  static readonly FOLDER_TESTS = './tests';
-  static readonly FOLDER_REPORTS = 'reports';
+  static readonly FOLDER_TESTS = "./tests";
+  static readonly FOLDER_REPORTS = "reports";
 
   //static readonly FOLDER_REPORTS_BASE = `${this.FOLDER_REPORTS}/${new Date().toISOString().replace(/[:.]/g, "-").replace("T", "_").slice(0, 19)}`;
   static readonly FOLDER_DOWNLOAD = `${this.FOLDER_REPORTS}/downloads`;

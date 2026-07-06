@@ -33,7 +33,7 @@ function extractStaticReadonlyProperties(filePath) {
           name: match[1],
           className: extractClassName(lines, i),
           filePath: path.relative(PROJECT_ROOT, filePath),
-          line: i + 1
+          line: i + 1,
         });
       }
     }
@@ -109,7 +109,7 @@ function scanFileForUsage(filePath, className, propertyName, sourceFilePath) {
       if (isUsed) {
         usages.push({
           file: path.relative(PROJECT_ROOT, filePath),
-          line: i + 1
+          line: i + 1,
         });
       }
     }
@@ -141,7 +141,10 @@ function getAllTypeScriptFiles() {
 
         if (stat.isDirectory()) {
           walkDir(itemPath);
-        } else if (stat.isFile() && (item.endsWith(".ts") || item.endsWith(".tsx"))) {
+        } else if (
+          stat.isFile() &&
+          (item.endsWith(".ts") || item.endsWith(".tsx"))
+        ) {
           files.push(itemPath);
         }
       }
@@ -168,15 +171,17 @@ export default createRule({
 
     docs: {
       description: "Disallow unused constants and locators",
-      recommended: true
+      recommended: true,
     },
 
     schema: [],
 
     messages: {
-      unusedConstant: "Constant '{{constantName}}' in class '{{className}}' is not used anywhere inside src.",
-      unusedLocator: "Locator '{{locatorName}}' in class '{{className}}' is not used anywhere inside src."
-    }
+      unusedConstant:
+        "Constant '{{constantName}}' in class '{{className}}' is not used anywhere inside src.",
+      unusedLocator:
+        "Locator '{{locatorName}}' in class '{{className}}' is not used anywhere inside src.",
+    },
   },
 
   defaultOptions: [],
@@ -219,7 +224,12 @@ export default createRule({
           let totalUsages = [];
 
           for (const file of allFiles) {
-            const usages = scanFileForUsage(file, property.className, property.name, currentFileName);
+            const usages = scanFileForUsage(
+              file,
+              property.className,
+              property.name,
+              currentFileName,
+            );
 
             totalUsages.push(...usages);
           }
@@ -228,7 +238,8 @@ export default createRule({
            * Remove self declaration
            */
           const actualUsages = totalUsages.filter((usage) => {
-            const isSelfDeclaration = usage.file === relativeFilePath && usage.line === property.line;
+            const isSelfDeclaration =
+              usage.file === relativeFilePath && usage.line === property.line;
 
             return !isSelfDeclaration;
           });
@@ -237,18 +248,20 @@ export default createRule({
            * Report unused
            */
           if (actualUsages.length === 0) {
-            const messageType = isConstantsFile ? "unusedConstant" : "unusedLocator";
+            const messageType = isConstantsFile
+              ? "unusedConstant"
+              : "unusedLocator";
 
             context.report({
               loc: {
                 start: {
                   line: property.line,
-                  column: 0
+                  column: 0,
                 },
                 end: {
                   line: property.line,
-                  column: 999
-                }
+                  column: 999,
+                },
               },
 
               messageId: messageType,
@@ -256,12 +269,12 @@ export default createRule({
               data: {
                 constantName: property.name,
                 locatorName: property.name,
-                className: property.className
-              }
+                className: property.className,
+              },
             });
           }
         }
-      }
+      },
     };
-  }
+  },
 });

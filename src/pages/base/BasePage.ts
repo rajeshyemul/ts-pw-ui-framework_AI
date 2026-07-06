@@ -1,12 +1,12 @@
-import { Locator, Page } from '@playwright/test';
-import { PageActions } from '@helper/actions/PageActions';
-import { LocatorFactory } from '@helper/actions/LocatorFactory';
-import { UIActions } from '@helper/actions/UIActions';
-import { AssertUtils } from '@helper/assertions/ui/AssertUtils';
-import { ExpectUtils } from '@helper/assertions/ui/ExpectUtils';
-import { Logger } from '@helper/logger/Logger';
-import { StepRunner } from '@helper/reporting/StepRunner';
-import { WaitUtils } from '@helper/waits/WaitUtils';
+import { Locator, Page } from "@playwright/test";
+import { PageActions } from "@helper/actions/PageActions";
+import { LocatorFactory } from "@helper/actions/LocatorFactory";
+import { UIActions } from "@helper/actions/UIActions";
+import { AssertUtils } from "@helper/assertions/ui/AssertUtils";
+import { ExpectUtils } from "@helper/assertions/ui/ExpectUtils";
+import { Logger } from "@helper/logger/Logger";
+import { StepRunner } from "@helper/reporting/StepRunner";
+import { WaitUtils } from "@helper/waits/WaitUtils";
 
 export abstract class BasePage {
   protected actions: PageActions;
@@ -39,9 +39,9 @@ export abstract class BasePage {
 
   /**
    * Gets the Playwright Locator instance.
-    * @param {string} selector - The selector for the element.
-    * @returns {Locator} The Playwright Locator instance.
-    */  
+   * @param {string} selector - The selector for the element.
+   * @returns {Locator} The Playwright Locator instance.
+   */
   protected locator(selector: string): Locator {
     return LocatorFactory.getLocator(this.actions, selector);
   }
@@ -50,7 +50,7 @@ export abstract class BasePage {
    * Gets a Playwright Locator for an element containing specific text.
    * @param {string | RegExp} text - The text to locate.
    * @returns {Locator} The Playwright Locator instance.
-   */ 
+   */
   protected locatorByText(text: string | RegExp): Locator {
     return LocatorFactory.getLocatorByText(this.actions, text);
   }
@@ -61,10 +61,17 @@ export abstract class BasePage {
    * @param {Object} [options] - Additional options for locating the element.
    * @param {string | RegExp} [options.name] - The accessible name of the element.
    * @returns {Locator} The Playwright Locator instance.
-   */ 
+   */
   protected locatorByRole(
-    role: 'button' | 'link' | 'textbox' | 'heading' | 'img' | 'list' | 'listitem',
-    options?: { name?: string | RegExp }
+    role:
+      | "button"
+      | "link"
+      | "textbox"
+      | "heading"
+      | "img"
+      | "list"
+      | "listitem",
+    options?: { name?: string | RegExp },
   ): Locator {
     return LocatorFactory.getLocatorByRole(this.actions, role, options);
   }
@@ -92,7 +99,7 @@ export abstract class BasePage {
       await this.expectUtils.expectPageToHaveTitle(
         this.pageTitle,
         `${pageName} title verification`,
-        'Page title did not match expected value'
+        "Page title did not match expected value",
       );
     });
   }

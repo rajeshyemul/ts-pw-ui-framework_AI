@@ -1,21 +1,24 @@
 // src/helper/reporting/GenerateReports.ts
 
-import { exec, execSync } from 'child_process';
-import fs from 'fs';
-import path from 'path';
-import { Logger } from '../logger/Logger';
+import { exec, execSync } from "child_process";
+import fs from "fs";
+import path from "path";
+import { Logger } from "../logger/Logger";
 
 export class GenerateReports {
-  private static readonly REPORT_ROOT = path.resolve(process.cwd(), 'reports');
-  private static readonly FLAKY_REPORT_ROOT = path.resolve(process.cwd(), 'flaky-report');
+  private static readonly REPORT_ROOT = path.resolve(process.cwd(), "reports");
+  private static readonly FLAKY_REPORT_ROOT = path.resolve(
+    process.cwd(),
+    "flaky-report",
+  );
 
   private static openFile(filePath: string): void {
     const normalizedPath = path.resolve(filePath);
-    let command = '';
+    let command = "";
 
-    if (process.platform === 'darwin') {
+    if (process.platform === "darwin") {
       command = `open "${normalizedPath}"`;
-    } else if (process.platform === 'win32') {
+    } else if (process.platform === "win32") {
       command = `start "" "${normalizedPath}"`;
     } else {
       command = `xdg-open "${normalizedPath}"`;
@@ -43,9 +46,9 @@ export class GenerateReports {
     }
 
     try {
-      const resolvedJavaHome = execSync('/usr/libexec/java_home', {
-        encoding: 'utf8',
-        stdio: ['ignore', 'pipe', 'ignore'],
+      const resolvedJavaHome = execSync("/usr/libexec/java_home", {
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
       }).trim();
 
       if (resolvedJavaHome) {
@@ -67,7 +70,7 @@ export class GenerateReports {
       .readdirSync(root)
       .filter((name) => /^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}$/.test(name))
       .map((name) => path.join(root, name))
-      .filter((dir) => fs.existsSync(path.join(dir, 'allure-results')));
+      .filter((dir) => fs.existsSync(path.join(dir, "allure-results")));
 
     if (!folders.length) {
       const message = `
@@ -87,7 +90,7 @@ Please run tests first: npm test
    */
   public static openHtmlReport(): void {
     const runPath = this.getLatestRunFolder();
-    const htmlPath = path.join(runPath, 'html');
+    const htmlPath = path.join(runPath, "html");
 
     if (!fs.existsSync(htmlPath)) {
       throw new Error(`HTML report not found at ${htmlPath}`);
@@ -113,7 +116,7 @@ Please run tests first: npm test
    */
   public static openPriorityReport(): void {
     const runPath = this.getLatestRunFolder();
-    const priorityReportPath = path.join(runPath, 'ordered-summary.html');
+    const priorityReportPath = path.join(runPath, "ordered-summary.html");
 
     if (!fs.existsSync(priorityReportPath)) {
       throw new Error(`Priority report not found at ${priorityReportPath}`);
@@ -137,13 +140,13 @@ Please run tests first: npm test
       .readdirSync(root, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
       .map((entry) => path.join(root, entry.name))
-      .filter((dir) => fs.existsSync(path.join(dir, 'flaky-report.html')))
+      .filter((dir) => fs.existsSync(path.join(dir, "flaky-report.html")))
       .sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
 
     const reportPath =
       snapshotFolders.length > 0
-        ? path.join(snapshotFolders[0], 'flaky-report.html')
-        : path.join(root, 'flaky-report.html');
+        ? path.join(snapshotFolders[0], "flaky-report.html")
+        : path.join(root, "flaky-report.html");
 
     if (!fs.existsSync(reportPath)) {
       throw new Error(`Flaky report not found at ${reportPath}`);
@@ -158,9 +161,9 @@ Please run tests first: npm test
    */
   public static generateAllureReport(open = false): void {
     const runPath = this.getLatestRunFolder();
-    const resultsPath = path.join(runPath, 'allure-results');
-    const reportPath = path.join(runPath, 'allure-report');
-    const title = process.env.REPORT_TITLE || 'Automation Report';
+    const resultsPath = path.join(runPath, "allure-results");
+    const reportPath = path.join(runPath, "allure-report");
+    const title = process.env.REPORT_TITLE || "Automation Report";
 
     if (!fs.existsSync(resultsPath)) {
       throw new Error(`Allure results not found at ${resultsPath}`);
@@ -190,14 +193,14 @@ Please run tests first: npm test
 if (require.main === module) {
   const mode = process.argv[2];
 
-  if (mode === 'html') {
+  if (mode === "html") {
     GenerateReports.openHtmlReport();
-  } else if (mode === 'priority') {
+  } else if (mode === "priority") {
     GenerateReports.openPriorityReport();
-  } else if (mode === 'flaky') {
+  } else if (mode === "flaky") {
     GenerateReports.openFlakyReport();
-  } else if (mode === 'allure') {
-    const open = process.argv.includes('--open');
+  } else if (mode === "allure") {
+    const open = process.argv.includes("--open");
     GenerateReports.generateAllureReport(open);
   } else {
     Logger.info(`

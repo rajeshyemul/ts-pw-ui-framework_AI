@@ -1,5 +1,5 @@
 export enum Browsers {
-  CHROMIUM = 'chromium',
-  FIREFOX = 'firefox',
-  WEBKIT = 'webkit',
+  CHROMIUM = "chromium",
+  FIREFOX = "firefox",
+  WEBKIT = "webkit",
 }

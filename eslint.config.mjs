@@ -63,5 +63,11 @@ export default defineConfig(
       ],
     },
   },
+  {
+    files: ["src/support/constants/**/*.ts"],
+    rules: {
+      "custom/no-unused-constants": "off",
+    },
+  },
   { files: ["tests/**/*.ts"] },
 );

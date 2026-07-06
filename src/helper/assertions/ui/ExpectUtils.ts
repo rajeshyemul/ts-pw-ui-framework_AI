@@ -1,8 +1,8 @@
-import { expect, Expect, Locator } from '@playwright/test';
-import { LocatorFactory } from '@helper/actions/LocatorFactory';
-import { PageActions } from '@helper/actions/PageActions';
-import { Logger } from '@helper/logger/Logger';
-import { StepRunner } from '@helper/reporting/StepRunner';
+import { expect, Expect, Locator } from "@playwright/test";
+import { LocatorFactory } from "@helper/actions/LocatorFactory";
+import { PageActions } from "@helper/actions/PageActions";
+import { Logger } from "@helper/logger/Logger";
+import { StepRunner } from "@helper/reporting/StepRunner";
 
 export type SoftOption = {
   soft?: boolean;
@@ -38,7 +38,7 @@ export class ExpectUtils {
    */
   private getLocatorAndAssert(
     input: string | Locator,
-    options?: SoftOption
+    options?: SoftOption,
   ): { locator: Locator; assert: Expect } {
     const locator = LocatorFactory.getLocator(this.actions, input);
     const assert = this.getExpectWithSoftOption(options);
@@ -52,7 +52,7 @@ export class ExpectUtils {
     input: string | Locator,
     description: string,
     errorMessage: string,
-    options?: ExpectOptions
+    options?: ExpectOptions,
   ): Promise<void> {
     return StepRunner.run(`Verify ${description} is hidden:`, async () => {
       const { locator, assert } = this.getLocatorAndAssert(input, options);
@@ -73,7 +73,7 @@ export class ExpectUtils {
     input: string | Locator,
     description: string,
     errorMessage: string,
-    options?: ExpectOptions
+    options?: ExpectOptions,
   ): Promise<void> {
     return StepRunner.run(`Verify ${description} is visible:`, async () => {
       const { locator, assert } = this.getLocatorAndAssert(input, options);
@@ -94,7 +94,7 @@ export class ExpectUtils {
     input: string | Locator,
     description: string,
     errorMessage: string,
-    options?: ExpectOptions
+    options?: ExpectOptions,
   ): Promise<void> {
     return StepRunner.run(`Verify ${description} is NOT visible:`, async () => {
       const { locator, assert } = this.getLocatorAndAssert(input, options);
@@ -115,7 +115,7 @@ export class ExpectUtils {
     input: string | Locator,
     description: string,
     errorMessage: string,
-    options?: ExpectOptions
+    options?: ExpectOptions,
   ): Promise<void> {
     return StepRunner.run(`Verify ${description} is attached:`, async () => {
       const { locator, assert } = this.getLocatorAndAssert(input, options);
@@ -136,18 +136,21 @@ export class ExpectUtils {
     input: string | Locator,
     description: string,
     errorMessage: string,
-    options?: ExpectOptions
+    options?: ExpectOptions,
   ): Promise<void> {
-    return StepRunner.run(`Verify ${description} is NOT attached:`, async () => {
-      const { locator, assert } = this.getLocatorAndAssert(input, options);
-      const matcherOptions = this.getMatcherOptions(options);
-      try {
-        await assert(locator).not.toBeAttached(matcherOptions);
-      } catch (error) {
-        Logger.error(`expectElementNotToBeAttached error: ${error}`);
-        throw new Error(errorMessage);
-      }
-    });
+    return StepRunner.run(
+      `Verify ${description} is NOT attached:`,
+      async () => {
+        const { locator, assert } = this.getLocatorAndAssert(input, options);
+        const matcherOptions = this.getMatcherOptions(options);
+        try {
+          await assert(locator).not.toBeAttached(matcherOptions);
+        } catch (error) {
+          Logger.error(`expectElementNotToBeAttached error: ${error}`);
+          throw new Error(errorMessage);
+        }
+      },
+    );
   }
 
   /**
@@ -158,7 +161,7 @@ export class ExpectUtils {
     description: string,
     text: string | RegExp | Array<string | RegExp>,
     errorMessage: string,
-    options?: ExpectOptions
+    options?: ExpectOptions,
   ): Promise<void> {
     return StepRunner.run(`Verify ${description} text:`, async () => {
       const { locator, assert } = this.getLocatorAndAssert(input, options);
@@ -180,15 +183,19 @@ export class ExpectUtils {
     attribute: string,
     value: string | RegExp,
     errorMessage: string,
-    options?: ExpectOptions
+    options?: ExpectOptions,
   ): Promise<void> {
     return StepRunner.run(`Verify attribute ${attribute}:`, async () => {
       const { locator, assert } = this.getLocatorAndAssert(input, options);
       const matcherOptions = this.getMatcherOptions(options);
-      const expected = typeof value === 'string' ? new RegExp(value) : value;
+      const expected = typeof value === "string" ? new RegExp(value) : value;
 
       try {
-        await assert(locator).toHaveAttribute(attribute, expected, matcherOptions);
+        await assert(locator).toHaveAttribute(
+          attribute,
+          expected,
+          matcherOptions,
+        );
       } catch (error) {
         Logger.error(`expectElementToHaveAttributeValue error: ${error}`);
         throw new Error(errorMessage);
@@ -207,13 +214,16 @@ export class ExpectUtils {
     urlOrRegExp: string | RegExp,
     description: string,
     errorMessage: string,
-    options?: ExpectOptions
+    options?: ExpectOptions,
   ): Promise<void> {
     return StepRunner.run(`Verify ${description} URL:`, async () => {
       const assert = this.getExpectWithSoftOption(options);
       const matcherOptions = this.getMatcherOptions(options);
       try {
-        await assert(this.actions.getPage()).toHaveURL(urlOrRegExp, matcherOptions);
+        await assert(this.actions.getPage()).toHaveURL(
+          urlOrRegExp,
+          matcherOptions,
+        );
       } catch (error) {
         Logger.error(`expectPageToHaveURL error: ${error}`);
         throw new Error(errorMessage);
@@ -228,13 +238,16 @@ export class ExpectUtils {
     titleOrRegExp: string | RegExp,
     description: string,
     errorMessage: string,
-    options?: ExpectOptions
+    options?: ExpectOptions,
   ): Promise<void> {
     return StepRunner.run(`Verify ${description} title:`, async () => {
       const assert = this.getExpectWithSoftOption(options);
       const matcherOptions = this.getMatcherOptions(options);
       try {
-        await assert(this.actions.getPage()).toHaveTitle(titleOrRegExp, matcherOptions);
+        await assert(this.actions.getPage()).toHaveTitle(
+          titleOrRegExp,
+          matcherOptions,
+        );
       } catch (error) {
         Logger.error(`expectPageToHaveTitle error: ${error}`);
         throw new Error(errorMessage);
@@ -250,7 +263,7 @@ export class ExpectUtils {
     description: string,
     text: string | RegExp,
     errorMessage: string,
-    options?: ExpectOptions
+    options?: ExpectOptions,
   ): Promise<void> {
     return StepRunner.run(`Verify ${description} contains text:`, async () => {
       const { locator, assert } = this.getLocatorAndAssert(input, options);
@@ -269,7 +282,7 @@ export class ExpectUtils {
     input: string | Locator,
     description: string,
     errorMessage: string,
-    options?: ExpectOptions
+    options?: ExpectOptions,
   ): Promise<void> {
     return StepRunner.run(`Verify ${description} is enabled:`, async () => {
       const { locator, assert } = this.getLocatorAndAssert(input, options);
@@ -290,7 +303,7 @@ export class ExpectUtils {
     input: string | Locator,
     description: string,
     errorMessage: string,
-    options?: ExpectOptions
+    options?: ExpectOptions,
   ): Promise<void> {
     return StepRunner.run(`Verify ${description} is disabled:`, async () => {
       const { locator, assert } = this.getLocatorAndAssert(input, options);
@@ -312,7 +325,7 @@ export class ExpectUtils {
     description: string,
     count: number,
     errorMessage: string,
-    options?: ExpectOptions
+    options?: ExpectOptions,
   ): Promise<void> {
     return StepRunner.run(`Verify ${description} count:`, async () => {
       const { locator, assert } = this.getLocatorAndAssert(input, options);

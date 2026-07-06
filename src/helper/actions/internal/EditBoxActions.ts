@@ -1,7 +1,7 @@
-import { Locator, Page } from '@playwright/test';
-import { PageActions } from '../PageActions';
-import { LocatorFactory } from '../LocatorFactory';
-import { Logger } from '@helper/logger/Logger';
+import { Locator, Page } from "@playwright/test";
+import { PageActions } from "../PageActions";
+import { LocatorFactory } from "../LocatorFactory";
+import { Logger } from "@helper/logger/Logger";
 
 /**
  * EditBoxActions - Input field interaction utilities.
@@ -32,7 +32,11 @@ export class EditBoxActions {
   /**
    * Type text with delay (simulates typing)
    */
-  public async type(input: string | Locator, text: string, delay: number = 100): Promise<void> {
+  public async type(
+    input: string | Locator,
+    text: string,
+    delay: number = 100,
+  ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
     Logger.info(`Typing: ${text} with delay ${delay}ms`);
     await locator.type(text, { delay });
@@ -43,7 +47,7 @@ export class EditBoxActions {
    */
   public async clear(input: string | Locator): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
-    Logger.info('Clearing input field');
+    Logger.info("Clearing input field");
     await locator.clear();
   }
 
@@ -63,7 +67,7 @@ export class EditBoxActions {
   public async fillAndPressKey(
     input: string | Locator,
     value: string,
-    key: string
+    key: string,
   ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
     Logger.info(`Filling input with: ${value} and pressing ${key}`);
@@ -74,7 +78,10 @@ export class EditBoxActions {
   /**
    * Fill and blur (trigger blur event)
    */
-  public async fillAndBlur(input: string | Locator, value: string): Promise<void> {
+  public async fillAndBlur(
+    input: string | Locator,
+    value: string,
+  ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
     Logger.info(`Filling input and triggering blur: ${value}`);
     await locator.fill(value);
@@ -84,7 +91,10 @@ export class EditBoxActions {
   /**
    * Upload file
    */
-  public async uploadFile(input: string | Locator, filePath: string | string[]): Promise<void> {
+  public async uploadFile(
+    input: string | Locator,
+    filePath: string | string[],
+  ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
     Logger.info(`Uploading file(s): ${filePath}`);
     await locator.setInputFiles(filePath);
@@ -95,16 +105,19 @@ export class EditBoxActions {
    */
   public async clearFileUpload(input: string | Locator): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
-    Logger.info('Clearing file upload');
+    Logger.info("Clearing file upload");
     await locator.setInputFiles([]);
   }
 
   /**
    * Press multiple keys in sequence on the target input.
    */
-  public async pressKeys(input: string | Locator, keys: string[]): Promise<void> {
+  public async pressKeys(
+    input: string | Locator,
+    keys: string[],
+  ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
-    Logger.info(`Pressing keys: ${keys.join(', ')}`);
+    Logger.info(`Pressing keys: ${keys.join(", ")}`);
 
     for (const key of keys) {
       await locator.press(key);
@@ -114,7 +127,10 @@ export class EditBoxActions {
   /**
    * Fill the input and verify the value was set correctly.
    */
-  public async fillAndVerify(input: string | Locator, value: string): Promise<void> {
+  public async fillAndVerify(
+    input: string | Locator,
+    value: string,
+  ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
     Logger.info(`Filling and verifying: ${value}`);
 
@@ -122,14 +138,19 @@ export class EditBoxActions {
 
     const actualValue = await locator.inputValue();
     if (actualValue !== value) {
-      throw new Error(`Fill verification failed. Expected: "${value}", Actual: "${actualValue}"`);
+      throw new Error(
+        `Fill verification failed. Expected: "${value}", Actual: "${actualValue}"`,
+      );
     }
   }
 
   /**
    * Append text to the existing value without clearing the input first.
    */
-  public async appendText(input: string | Locator, text: string): Promise<void> {
+  public async appendText(
+    input: string | Locator,
+    text: string,
+  ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
     const currentValue = await locator.inputValue();
     const newValue = currentValue + text;

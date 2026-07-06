@@ -1,15 +1,15 @@
-import { BrowserContext, Locator, Page } from '@playwright/test';
-import { Logger } from '../logger/Logger';
+import { BrowserContext, Locator, Page } from "@playwright/test";
+import { Logger } from "../logger/Logger";
 
 /**
  * PageActions - Instance-based Page and Context Management
- * 
+ *
  * WHY INSTANCE-BASED?
  * - Each test gets its own PageActions instance
  * - No shared state between parallel tests
  * - Prevents "page has been closed" errors
  * - True test isolation
- * 
+ *
  * USAGE:
  * - Don't create manually: `new PageActions(page, context)` ❌
  * - Use fixture: `test('...', async ({ pageActions }) => { ... })` ✅
@@ -30,7 +30,7 @@ export class PageActions {
    */
   public getPage(): Page {
     if (this.page.isClosed()) {
-      throw new Error('Attempted to access a closed page');
+      throw new Error("Attempted to access a closed page");
     }
     return this.page;
   }
@@ -40,7 +40,7 @@ export class PageActions {
    */
   public setPage(pageInstance: Page): void {
     if (pageInstance.isClosed()) {
-      throw new Error('Cannot set a closed page');
+      throw new Error("Cannot set a closed page");
     }
     Logger.debug(`Switching to page: ${pageInstance.url()}`);
     this.page = pageInstance;
@@ -66,13 +66,13 @@ export class PageActions {
   public async gotoURL(url: string, description: string): Promise<void> {
     try {
       Logger.info(`Navigating to ${description}: ${url}`);
-      
+
       if (this.page.isClosed()) {
-        throw new Error('Cannot navigate - page is closed');
+        throw new Error("Cannot navigate - page is closed");
       }
 
       await this.page.goto(url, {
-        waitUntil: 'domcontentloaded',
+        waitUntil: "domcontentloaded",
         timeout: 30000,
       });
 
@@ -99,7 +99,7 @@ export class PageActions {
    * Open a new page in the current browser context.
    */
   public async openNewPage(): Promise<Page> {
-    Logger.info('Opening new page');
+    Logger.info("Opening new page");
     return await this.context.newPage();
   }
 
@@ -118,12 +118,12 @@ export class PageActions {
 
     if (this.pageCount < winNum) {
       throw new Error(
-        `Page ${winNum} not found after ${timeout}ms. Current pages: ${this.pageCount}`
+        `Page ${winNum} not found after ${timeout}ms. Current pages: ${this.pageCount}`,
       );
     }
 
     const pageInstance = this.context.pages()[winNum - 1];
-    await pageInstance.waitForLoadState('domcontentloaded');
+    await pageInstance.waitForLoadState("domcontentloaded");
     this.setPage(pageInstance);
 
     Logger.info(`Switched to page ${winNum}: ${pageInstance.url()}`);
@@ -137,11 +137,11 @@ export class PageActions {
     Logger.info(`Clicking element to open new page: ${selector}`);
 
     const [newPage] = await Promise.all([
-      this.context.waitForEvent('page'),
+      this.context.waitForEvent("page"),
       this.page.locator(selector).click(),
     ]);
 
-    await newPage.waitForLoadState('domcontentloaded');
+    await newPage.waitForLoadState("domcontentloaded");
     this.setPage(newPage);
 
     Logger.info(`Switched to new page: ${newPage.url()}`);
@@ -151,7 +151,7 @@ export class PageActions {
    * Switch back to the stored source page or the first context page.
    */
   public async switchToDefaultPage(): Promise<void> {
-    Logger.info('Switching to default page');
+    Logger.info("Switching to default page");
 
     if (this.storedPage) {
       await this.storedPage.bringToFront();
@@ -174,7 +174,7 @@ export class PageActions {
     Logger.info(`Switching to iframe: ${selector}`);
 
     const iframeLocator: Locator = this.page.locator(selector);
-    await iframeLocator.waitFor({ state: 'attached' });
+    await iframeLocator.waitFor({ state: "attached" });
 
     const iframeHandle = await iframeLocator.elementHandle();
     const iframeContent = await iframeHandle?.contentFrame();
@@ -193,7 +193,7 @@ export class PageActions {
    */
   public async closePage(winNum?: number): Promise<void> {
     if (!winNum) {
-      Logger.info('Closing current page');
+      Logger.info("Closing current page");
       await this.page?.close();
       return;
     }
@@ -213,7 +213,7 @@ export class PageActions {
    * Clear cookies and browser storage for the active session.
    */
   public async clearSession(): Promise<void> {
-    Logger.info('Clearing browser session');
+    Logger.info("Clearing browser session");
     await this.context.clearCookies();
     await this.page.evaluate(() => {
       localStorage.clear();
@@ -225,7 +225,7 @@ export class PageActions {
    * Pause the active page for interactive debugging.
    */
   public async pauseExecution(): Promise<void> {
-    Logger.warn('Test execution paused');
+    Logger.warn("Test execution paused");
     await this.page?.pause();
   }
 
@@ -241,7 +241,7 @@ export class PageActions {
    */
   public async waitForNavigation(
     urlPattern: string | RegExp,
-    timeout: number = 30000
+    timeout: number = 30000,
   ): Promise<void> {
     Logger.info(`Waiting for navigation to: ${urlPattern}`);
     await this.page.waitForURL(urlPattern, { timeout });
@@ -251,23 +251,23 @@ export class PageActions {
    * Reload the active page.
    */
   public async reloadPage(): Promise<void> {
-    Logger.info('Reloading page');
-    await this.page.reload({ waitUntil: 'domcontentloaded' });
+    Logger.info("Reloading page");
+    await this.page.reload({ waitUntil: "domcontentloaded" });
   }
 
   /**
    * Navigate backward in the browser history.
    */
   public async goBack(): Promise<void> {
-    Logger.info('Navigating back');
-    await this.page.goBack({ waitUntil: 'domcontentloaded' });
+    Logger.info("Navigating back");
+    await this.page.goBack({ waitUntil: "domcontentloaded" });
   }
 
   /**
    * Navigate forward in the browser history.
    */
   public async goForward(): Promise<void> {
-    Logger.info('Navigating forward');
-    await this.page.goForward({ waitUntil: 'domcontentloaded' });
+    Logger.info("Navigating forward");
+    await this.page.goForward({ waitUntil: "domcontentloaded" });
   }
 }

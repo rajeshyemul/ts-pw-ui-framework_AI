@@ -1,9 +1,6 @@
-import { defineConfig } from '@playwright/test';
-import dotenv from 'dotenv';
-import { ConfigManager } from './src/config/ConfigManager';
-import { PlaywrightConfigFactory } from './src/config/PlaywrightConfigFactory';
-
-dotenv.config();
+import { defineConfig } from "@playwright/test";
+import { ConfigManager } from "./src/config/ConfigManager";
+import { PlaywrightConfigFactory } from "./src/config/PlaywrightConfigFactory";
 
 export default defineConfig({
   testDir: PlaywrightConfigFactory.TEST_DIR,

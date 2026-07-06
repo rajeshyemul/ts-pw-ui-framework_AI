@@ -49,7 +49,7 @@ baseTest.afterEach(async ({ page }, testInfo: TestInfo) => {
         timeout: 5000,
       });
       await AllureReporter.attachScreenshot(
-        `failure-screenshot-${testInfo.title.replace(/\s+/g, "-")}`,
+        `failure-screenshot-${testInfo.title?.replace(/\s+/g, "-") || "screenshot"}`,
         screenshot,
       );
 
@@ -89,4 +89,4 @@ baseTest.afterAll(async () => {
   Logger.info("=".repeat(80));
 });
 
-export {baseTest};
+export { baseTest };

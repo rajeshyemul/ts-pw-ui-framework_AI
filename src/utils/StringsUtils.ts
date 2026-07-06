@@ -1,8 +1,8 @@
-import CryptoJS from 'crypto-js';
-import randomString from 'randomstring';
-import format from 'string-format';
+import CryptoJS from "crypto-js";
+import randomString from "randomstring";
+import format from "string-format";
 
-const key = 'SECRET';
+const key = "SECRET";
 
 export class StringsUtils {
   /**
@@ -33,7 +33,7 @@ export class StringsUtils {
 
   public static getEnumKeyByValue<T extends Record<string, string | number>>(
     enumObj: T,
-    value: T[keyof T]
+    value: T[keyof T],
   ): string | undefined {
     return Object.keys(enumObj)
       .filter((key) => isNaN(Number(key))) // filters out unfixable non numbers
@@ -46,8 +46,12 @@ export class StringsUtils {
    * @param replaceValue A string containing the text to replace for every successful match of searchValue in this string.
    * @returns
    */
-  public static replaceAll(str: string, searchValue: string, replaceValue: string) {
-    const replacer = new RegExp(searchValue, 'g');
+  public static replaceAll(
+    str: string,
+    searchValue: string,
+    replaceValue: string,
+  ) {
+    const replacer = new RegExp(searchValue, "g");
     const replacedStr = str.replace(replacer, replaceValue);
     return replacedStr;
   }
@@ -81,7 +85,7 @@ export class StringsUtils {
   public static randomAlphabeticString(length: number) {
     const str = randomString.generate({
       length: length,
-      charset: 'alphabetic',
+      charset: "alphabetic",
     });
     return str;
   }
@@ -94,8 +98,8 @@ export class StringsUtils {
   public static randomUppercaseString(length: number) {
     const str = randomString.generate({
       length: length,
-      charset: 'alphabetic',
-      capitalization: 'uppercase',
+      charset: "alphabetic",
+      capitalization: "uppercase",
     });
     return str;
   }
@@ -108,8 +112,8 @@ export class StringsUtils {
   public static randomLowercaseString(length: number) {
     const str = randomString.generate({
       length: length,
-      charset: 'alphabetic',
-      capitalization: 'lowercase',
+      charset: "alphabetic",
+      capitalization: "lowercase",
     });
     return str;
   }
@@ -120,7 +124,7 @@ export class StringsUtils {
    * @returns
    */
   public static randomNumberString(length: number) {
-    const str = randomString.generate({ length: length, charset: 'numeric' });
+    const str = randomString.generate({ length: length, charset: "numeric" });
     return str;
   }
 
@@ -140,7 +144,9 @@ export class StringsUtils {
    * @returns decrypted password
    */
   public static decipherPassword(encryptedPassword: string) {
-    return CryptoJS.AES.decrypt(encryptedPassword, key).toString(CryptoJS.enc.Utf8);
+    return CryptoJS.AES.decrypt(encryptedPassword, key).toString(
+      CryptoJS.enc.Utf8,
+    );
   }
 
   /**
@@ -159,7 +165,9 @@ export class StringsUtils {
    * @returns sorted list
    */
   public static sortListDesc(list: string[]) {
-    return list.sort((a, b) => a!.localeCompare(b!, 'en', { numeric: true })).reverse();
+    return list
+      .sort((a, b) => a!.localeCompare(b!, "en", { numeric: true }))
+      .reverse();
   }
 
   /**
@@ -186,7 +194,7 @@ export class StringsUtils {
 
     // Extract matched substrings from the matches array
     const tags = matches ? matches.map((match) => match.slice(1)) : [];
-    const testDescription = inputString.replace(regex, '');
+    const testDescription = inputString.replace(regex, "");
     return { tags, testDescription };
   }
 
@@ -197,7 +205,7 @@ export class StringsUtils {
    * @returns string with first character in uppercase
    */
   public static normalizeHeader(input: string): string {
-    if (!input) return '';
+    if (!input) return "";
     return input.charAt(0).toLowerCase() + input.slice(1);
   }
 
@@ -212,7 +220,7 @@ export class StringsUtils {
       .toLowerCase()
       .split(/[\s-_]+/)
       .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-      .join('');
+      .join("");
   }
   /**
    * Converts a given string to camelCase format.
@@ -224,8 +232,10 @@ export class StringsUtils {
     return input
       .toLowerCase()
       .split(/[\s-_]+/)
-      .map((word, index) => (index === 0 ? word : word.charAt(0).toUpperCase() + word.slice(1)))
-      .join('');
+      .map((word, index) =>
+        index === 0 ? word : word.charAt(0).toUpperCase() + word.slice(1),
+      )
+      .join("");
   }
 
   /**
@@ -244,7 +254,7 @@ export class StringsUtils {
    * @param list - An array of strings to be sorted.
    */
   public static sortListAsc(list: string[]) {
-    return list.sort((a, b) => a!.localeCompare(b!, 'en', { numeric: true }));
+    return list.sort((a, b) => a!.localeCompare(b!, "en", { numeric: true }));
   }
 
   /**
@@ -253,6 +263,6 @@ export class StringsUtils {
    * @returns normalized text (removes extra spaces and line breaks)
    */
   public static normalizeText(text: string): string {
-    return text.replace(/\r\n/g, ' ').replace(/\s+/g, ' ').trim();
+    return text.replace(/\r\n/g, " ").replace(/\s+/g, " ").trim();
   }
 }

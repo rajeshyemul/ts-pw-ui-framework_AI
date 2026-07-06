@@ -17,11 +17,17 @@ function isAllowedInternalActionImporter(filePath) {
 }
 
 function importsInternalActionModule(source, filePath) {
-  if (source === "@helper/actions/internal" || source.startsWith("@helper/actions/internal/")) {
+  if (
+    source === "@helper/actions/internal" ||
+    source.startsWith("@helper/actions/internal/")
+  ) {
     return true;
   }
 
-  if (source === "src/helper/actions/internal" || source.startsWith("src/helper/actions/internal/")) {
+  if (
+    source === "src/helper/actions/internal" ||
+    source.startsWith("src/helper/actions/internal/")
+  ) {
     return true;
   }
 
@@ -29,7 +35,9 @@ function importsInternalActionModule(source, filePath) {
     return false;
   }
 
-  const resolvedImportPath = normalizePath(path.resolve(path.dirname(filePath), source));
+  const resolvedImportPath = normalizePath(
+    path.resolve(path.dirname(filePath), source),
+  );
   return resolvedImportPath.includes("/src/helper/actions/internal/");
 }
 
@@ -40,15 +48,17 @@ export default createRule({
     type: "problem",
 
     docs: {
-      description: "Disallow importing internal UI action classes outside the action facade.",
-      recommended: true
+      description:
+        "Disallow importing internal UI action classes outside the action facade.",
+      recommended: true,
     },
 
     messages: {
-      internalActionImport: "Use UIActions instead of importing internal action classes directly."
+      internalActionImport:
+        "Use UIActions instead of importing internal action classes directly.",
     },
 
-    schema: []
+    schema: [],
   },
 
   defaultOptions: [],
@@ -64,7 +74,7 @@ export default createRule({
       ) {
         context.report({
           node,
-          messageId: "internalActionImport"
+          messageId: "internalActionImport",
         });
       }
     }
@@ -82,7 +92,7 @@ export default createRule({
         if (node.source) {
           reportInternalActionImport(node, node.source.value);
         }
-      }
+      },
     };
-  }
+  },
 });

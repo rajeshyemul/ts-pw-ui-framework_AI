@@ -1,5 +1,5 @@
 export enum TestResultStatus {
-  FAILED = 'failed',
-  PASSED = 'passed',
-  SKIPPED = 'skipped',
+  FAILED = "failed",
+  PASSED = "passed",
+  SKIPPED = "skipped",
 }

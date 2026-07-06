@@ -1,7 +1,7 @@
-import { logger } from "@helper/logger/Logger";
+import { Logger } from "@helper/logger/Logger";
 
 export default async function globalTeardown(): Promise<void> {
-  logger.info("═══════════════════════════════════════════════════════════");
-  logger.info("Global Teardown - UI framework run complete");
-  logger.info("═══════════════════════════════════════════════════════════");
+  Logger.info("═══════════════════════════════════════════════════════════");
+  Logger.info("Global Teardown - UI framework run complete");
+  Logger.info("═══════════════════════════════════════════════════════════");
 }

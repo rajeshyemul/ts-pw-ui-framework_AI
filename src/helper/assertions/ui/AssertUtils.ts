@@ -1,6 +1,6 @@
-import { expect } from '@playwright/test';
-import { Logger } from '@helper/logger/Logger';
-import { StepRunner } from '@helper/reporting/StepRunner';
+import { expect } from "@playwright/test";
+import { Logger } from "@helper/logger/Logger";
+import { StepRunner } from "@helper/reporting/StepRunner";
 
 export class AssertUtils {
   /**
@@ -9,12 +9,15 @@ export class AssertUtils {
   public async assertTrue(
     condition: boolean,
     description: string,
-    softAssert = false
+    softAssert = false,
   ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
       try {
-        expect(condition, `${description} | Expected: true, Actual: ${condition}`).toBeTruthy();
+        expect(
+          condition,
+          `${description} | Expected: true, Actual: ${condition}`,
+        ).toBeTruthy();
       } catch (error) {
         if (!softAssert) {
           throw error;
@@ -30,12 +33,15 @@ export class AssertUtils {
     value1: string,
     value2: string,
     description: string,
-    softAssert = false
+    softAssert = false,
   ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
       try {
-        expect(value1, `${description} | "${value1}" should contain "${value2}"`).toContain(value2);
+        expect(
+          value1,
+          `${description} | "${value1}" should contain "${value2}"`,
+        ).toContain(value2);
       } catch (error) {
         if (!softAssert) {
           throw error;
@@ -51,12 +57,15 @@ export class AssertUtils {
     expectedValues: T[],
     actual: T,
     description: string,
-    softAssert = false
+    softAssert = false,
   ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
       try {
-        expect(expectedValues, `${description} | "${actual}" should be present`).toContain(actual);
+        expect(
+          expectedValues,
+          `${description} | "${actual}" should be present`,
+        ).toContain(actual);
       } catch (error) {
         if (!softAssert) {
           throw error;
@@ -72,14 +81,15 @@ export class AssertUtils {
     actual: any,
     expected: any,
     description: string,
-    softAssert = false
+    softAssert = false,
   ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
       try {
-        expect(actual, `${description} | Expected: "${expected}", Actual: "${actual}"`).toEqual(
-          expected
-        );
+        expect(
+          actual,
+          `${description} | Expected: "${expected}", Actual: "${actual}"`,
+        ).toEqual(expected);
       } catch (error) {
         if (!softAssert) {
           throw error;
@@ -95,14 +105,14 @@ export class AssertUtils {
     actual: any,
     expected: any,
     description: string,
-    softAssert = false
+    softAssert = false,
   ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
       try {
         expect(
           actual,
-          `${description} | Expected NOT equal to "${expected}", Actual: "${actual}"`
+          `${description} | Expected NOT equal to "${expected}", Actual: "${actual}"`,
         ).not.toEqual(expected);
       } catch (error) {
         if (!softAssert) {
@@ -115,11 +125,18 @@ export class AssertUtils {
   /**
    * Assert that the supplied value is not null.
    */
-  public async assertNotNull(value: any, description: string, softAssert = false): Promise<void> {
+  public async assertNotNull(
+    value: any,
+    description: string,
+    softAssert = false,
+  ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
       try {
-        expect(value, `${description} | Expected: NOT null, Actual: ${value}`).not.toEqual(null);
+        expect(
+          value,
+          `${description} | Expected: NOT null, Actual: ${value}`,
+        ).not.toEqual(null);
       } catch (error) {
         if (!softAssert) {
           throw error;
@@ -131,12 +148,19 @@ export class AssertUtils {
   /**
    * Assert that the supplied value is not NaN.
    */
-  public async assertNotNaN(value: any, description: string, softAssert = false): Promise<void> {
+  public async assertNotNaN(
+    value: any,
+    description: string,
+    softAssert = false,
+  ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
       try {
         const isNaNValue = Number.isNaN(value);
-        expect(isNaNValue, `${description} | Expected: NOT NaN, Actual: ${value}`).toBe(false);
+        expect(
+          isNaNValue,
+          `${description} | Expected: NOT NaN, Actual: ${value}`,
+        ).toBe(false);
       } catch (error) {
         if (!softAssert) {
           throw error;
@@ -148,11 +172,18 @@ export class AssertUtils {
   /**
    * Assert that the supplied value is null.
    */
-  public async assertNull(value: any, description: string, softAssert = false): Promise<void> {
+  public async assertNull(
+    value: any,
+    description: string,
+    softAssert = false,
+  ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
       try {
-        expect(value, `${description} | Expected: null, Actual: ${value}`).toEqual(null);
+        expect(
+          value,
+          `${description} | Expected: null, Actual: ${value}`,
+        ).toEqual(null);
       } catch (error) {
         if (!softAssert) {
           throw error;
@@ -164,11 +195,18 @@ export class AssertUtils {
   /**
    * Assert that the supplied value is undefined.
    */
-  public async assertUndefined(value: any, description: string, softAssert = false): Promise<void> {
+  public async assertUndefined(
+    value: any,
+    description: string,
+    softAssert = false,
+  ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
       try {
-        expect(value, `${description} | Expected: undefined, Actual: ${value}`).toBeUndefined();
+        expect(
+          value,
+          `${description} | Expected: undefined, Actual: ${value}`,
+        ).toBeUndefined();
       } catch (error) {
         if (!softAssert) {
           throw error;
@@ -180,11 +218,18 @@ export class AssertUtils {
   /**
    * Assert that the supplied value is empty.
    */
-  public async assertEmpty(value: any, description: string, softAssert = false): Promise<void> {
+  public async assertEmpty(
+    value: any,
+    description: string,
+    softAssert = false,
+  ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
       try {
-        await expect(value, `${description} | Expected to be empty`).toBeEmpty();
+        await expect(
+          value,
+          `${description} | Expected to be empty`,
+        ).toBeEmpty();
       } catch (error) {
         if (!softAssert) {
           throw error;
@@ -200,14 +245,15 @@ export class AssertUtils {
     actual: any,
     expected: any,
     description: string,
-    softAssert = false
+    softAssert = false,
   ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
       try {
-        expect(actual, `${description} | Expected ${actual} > ${expected}`).toBeGreaterThan(
-          expected
-        );
+        expect(
+          actual,
+          `${description} | Expected ${actual} > ${expected}`,
+        ).toBeGreaterThan(expected);
       } catch (error) {
         if (!softAssert) {
           throw error;
@@ -223,14 +269,15 @@ export class AssertUtils {
     actual: any,
     expected: any,
     description: string,
-    softAssert = false
+    softAssert = false,
   ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
       try {
-        expect(actual, `${description} | Expected ${actual} >= ${expected}`).toBeGreaterThanOrEqual(
-          expected
-        );
+        expect(
+          actual,
+          `${description} | Expected ${actual} >= ${expected}`,
+        ).toBeGreaterThanOrEqual(expected);
       } catch (error) {
         if (!softAssert) {
           throw error;
@@ -246,12 +293,15 @@ export class AssertUtils {
     actual: any,
     expected: any,
     description: string,
-    softAssert = false
+    softAssert = false,
   ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
       try {
-        expect(actual, `${description} | Expected ${actual} < ${expected}`).toBeLessThan(expected);
+        expect(
+          actual,
+          `${description} | Expected ${actual} < ${expected}`,
+        ).toBeLessThan(expected);
       } catch (error) {
         if (!softAssert) {
           throw error;
@@ -263,11 +313,18 @@ export class AssertUtils {
   /**
    * Assert that the supplied value is defined.
    */
-  public async assertDefined(value: any, description: string, softAssert = false): Promise<void> {
+  public async assertDefined(
+    value: any,
+    description: string,
+    softAssert = false,
+  ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
       try {
-        expect(value, `${description} | Expected: defined, Actual: ${value}`).toBeDefined();
+        expect(
+          value,
+          `${description} | Expected: defined, Actual: ${value}`,
+        ).toBeDefined();
       } catch (error) {
         if (!softAssert) {
           throw error;
@@ -283,15 +340,16 @@ export class AssertUtils {
     actual: any,
     expected: any,
     description: string,
-    softAssert = false
+    softAssert = false,
   ): Promise<void> {
     const regexClassName = new RegExp(expected);
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
       try {
-        await expect(actual, `${description} | Expected class "${expected}"`).toHaveClass(
-          regexClassName
-        );
+        await expect(
+          actual,
+          `${description} | Expected class "${expected}"`,
+        ).toHaveClass(regexClassName);
       } catch (error) {
         if (!softAssert) {
           throw error;
@@ -307,14 +365,15 @@ export class AssertUtils {
     expectedValues: T[],
     actual: T,
     description: string,
-    softAssert = false
+    softAssert = false,
   ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
       try {
-        expect(expectedValues, `${description} | "${actual}" should NOT be present`).not.toContain(
-          actual
-        );
+        expect(
+          expectedValues,
+          `${description} | "${actual}" should NOT be present`,
+        ).not.toContain(actual);
       } catch (error) {
         if (!softAssert) {
           throw error;
@@ -329,12 +388,15 @@ export class AssertUtils {
   public async assertFalse(
     condition: boolean,
     description: string,
-    softAssert = false
+    softAssert = false,
   ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
       try {
-        expect(condition, `${description} | Expected: false, Actual: ${condition}`).toBeFalsy();
+        expect(
+          condition,
+          `${description} | Expected: false, Actual: ${condition}`,
+        ).toBeFalsy();
       } catch (error) {
         if (!softAssert) {
           throw error;
@@ -348,7 +410,7 @@ export class AssertUtils {
     min: number,
     max: number,
     description: string,
-    softAssert = false
+    softAssert = false,
   ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
@@ -356,7 +418,7 @@ export class AssertUtils {
         const isBetween = value >= min && value <= max;
         expect(
           isBetween,
-          `${description} | Expected ${value} to be between ${min} and ${max}`
+          `${description} | Expected ${value} to be between ${min} and ${max}`,
         ).toBeTruthy();
       } catch (error) {
         if (!softAssert) {
@@ -370,7 +432,7 @@ export class AssertUtils {
     value: string,
     prefix: string,
     description: string,
-    softAssert = false
+    softAssert = false,
   ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
@@ -378,7 +440,7 @@ export class AssertUtils {
         const startsWithPrefix = value.startsWith(prefix);
         expect(
           startsWithPrefix,
-          `${description} | Expected "${value}" to start with "${prefix}"`
+          `${description} | Expected "${value}" to start with "${prefix}"`,
         ).toBeTruthy();
       } catch (error) {
         if (!softAssert) {
@@ -392,7 +454,7 @@ export class AssertUtils {
     value: string,
     suffix: string,
     description: string,
-    softAssert = false
+    softAssert = false,
   ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
@@ -400,7 +462,7 @@ export class AssertUtils {
         const endsWithSuffix = value.endsWith(suffix);
         expect(
           endsWithSuffix,
-          `${description} | Expected "${value}" to end with "${suffix}"`
+          `${description} | Expected "${value}" to end with "${suffix}"`,
         ).toBeTruthy();
       } catch (error) {
         if (!softAssert) {
@@ -414,14 +476,15 @@ export class AssertUtils {
     value: string,
     pattern: RegExp,
     description: string,
-    softAssert = false
+    softAssert = false,
   ): Promise<void> {
     return StepRunner.run(`Assert: ${description}`, async () => {
       Logger.step(`Verifying: ${description}`);
       try {
-        expect(value, `${description} | Expected "${value}" to match pattern ${pattern}`).toMatch(
-          pattern
-        );
+        expect(
+          value,
+          `${description} | Expected "${value}" to match pattern ${pattern}`,
+        ).toMatch(pattern);
       } catch (error) {
         if (!softAssert) {
           throw error;

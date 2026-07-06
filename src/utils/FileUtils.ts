@@ -1,6 +1,6 @@
-import { Logger } from '../helper/logger/Logger';
-import * as fs from 'fs';
-import * as xlsx from 'xlsx';
+import { Logger } from "../helper/logger/Logger";
+import * as fs from "fs";
+import * as xlsx from "xlsx";
 
 export class FileUtils {
   /**
@@ -10,7 +10,10 @@ export class FileUtils {
    * @param encoding The file encoding (e.g., 'utf-8') to return a string.
    * @returns The file content as a string.
    */
-  public static getFileContent(filePath: string, encoding: BufferEncoding): string;
+  public static getFileContent(
+    filePath: string,
+    encoding: BufferEncoding,
+  ): string;
   /**
    * Reads the content of a file synchronously and returns a Buffer if no encoding is provided.
    *
@@ -18,7 +21,10 @@ export class FileUtils {
    * @returns The file content as a Buffer.
    */
   public static getFileContent(filePath: string): Buffer;
-  public static getFileContent(filePath: string, encoding?: BufferEncoding): Buffer | string {
+  public static getFileContent(
+    filePath: string,
+    encoding?: BufferEncoding,
+  ): Buffer | string {
     try {
       const content = fs.readFileSync(filePath, encoding);
       return content;
@@ -28,7 +34,9 @@ export class FileUtils {
         throw new Error(`Could not read file "${filePath}": ${error.message}`);
       } else {
         console.error(`Unexpected error reading file at "${filePath}":`, error);
-        throw new Error(`Could not read file "${filePath}" due to an unexpected error.`);
+        throw new Error(
+          `Could not read file "${filePath}" due to an unexpected error.`,
+        );
       }
     }
   }
@@ -46,11 +54,19 @@ export class FileUtils {
       return stats.size;
     } catch (error: unknown) {
       if (error instanceof Error) {
-        Logger.error(`Error getting file size for "${filePath}": ${error.message}`);
-        throw new Error(`Failed to get file size for "${filePath}": ${error.message}`);
+        Logger.error(
+          `Error getting file size for "${filePath}": ${error.message}`,
+        );
+        throw new Error(
+          `Failed to get file size for "${filePath}": ${error.message}`,
+        );
       } else {
-        Logger.error(`Unexpected error while getting file size for "${filePath}": ${error}`);
-        throw new Error(`Failed to get file size for "${filePath}" due to an unexpected error.`);
+        Logger.error(
+          `Unexpected error while getting file size for "${filePath}": ${error}`,
+        );
+        throw new Error(
+          `Failed to get file size for "${filePath}" due to an unexpected error.`,
+        );
       }
     }
   }
@@ -62,16 +78,25 @@ export class FileUtils {
    * @param content - The content to be written to the file.
    * @throws Error if there is any issue writing to the file.
    */
-  public static async writeFileContent(filePath: string, content: string): Promise<void> {
+  public static async writeFileContent(
+    filePath: string,
+    content: string,
+  ): Promise<void> {
     try {
-      fs.writeFileSync(filePath, content, 'utf-8');
+      fs.writeFileSync(filePath, content, "utf-8");
     } catch (error: unknown) {
       if (error instanceof Error) {
         Logger.error(`Error writing file at "${filePath}": ${error.message}`);
-        throw new Error(`Failed to write file at "${filePath}": ${error.message}`);
+        throw new Error(
+          `Failed to write file at "${filePath}": ${error.message}`,
+        );
       } else {
-        Logger.error(`Unexpected error while writing file at "${filePath}": ${error}`);
-        throw new Error(`Failed to write file at "${filePath}" due to an unexpected error.`);
+        Logger.error(
+          `Unexpected error while writing file at "${filePath}": ${error}`,
+        );
+        throw new Error(
+          `Failed to write file at "${filePath}" due to an unexpected error.`,
+        );
       }
     }
   }
@@ -102,11 +127,14 @@ export class FileUtils {
    * @param expectedData - A single string or an array of strings representing the data to validate.
    * @returns A Promise that resolves to true if all expected elements are found in the Excel content; otherwise, false.
    */
-  public static validateDataInExcel(filePath: string, expectedData: string | string[]): boolean {
+  public static validateDataInExcel(
+    filePath: string,
+    expectedData: string | string[],
+  ): boolean {
     const jsonData = this.extractExcelData(filePath);
-    const content = JSON.stringify(jsonData).replace(/\s+/g, ' ').trim();
+    const content = JSON.stringify(jsonData).replace(/\s+/g, " ").trim();
     const dataToValidate: string[] =
-      typeof expectedData === 'string' ? [expectedData] : expectedData;
+      typeof expectedData === "string" ? [expectedData] : expectedData;
 
     for (const data of dataToValidate) {
       if (!content.includes(data)) {
@@ -136,7 +164,12 @@ export class FileUtils {
    * @param col - Column number (1-based).
    * @returns Cell value, or undefined if not found.
    */
-  public static getExcelCellValue(filePath: string, sheetName: string, row: number, col: number) {
+  public static getExcelCellValue(
+    filePath: string,
+    sheetName: string,
+    row: number,
+    col: number,
+  ) {
     const workbook = xlsx.readFile(filePath);
     const sheet = workbook.Sheets[sheetName];
     if (!sheet) throw new Error(`Sheet not found: ${sheetName}`);
@@ -159,22 +192,28 @@ export class FileUtils {
     sheetName: string,
     row: number,
     col: number,
-    value: string | number
+    value: string | number,
   ) {
     try {
       const workbook = xlsx.readFile(filePath);
       const sheet = workbook.Sheets[sheetName];
       if (!sheet) throw new Error(`Sheet not found: ${sheetName}`);
       const cellAddress = xlsx.utils.encode_cell({ r: row - 1, c: col - 1 });
-      sheet[cellAddress] = { t: 's', v: value };
+      sheet[cellAddress] = { t: "s", v: value };
       xlsx.writeFile(workbook, filePath);
     } catch (error: unknown) {
       if (error instanceof Error) {
         Logger.error(`Error updating cell in "${filePath}": ${error.message}`);
-        throw new Error(`Failed to update cell in "${filePath}": ${error.message}`);
+        throw new Error(
+          `Failed to update cell in "${filePath}": ${error.message}`,
+        );
       } else {
-        Logger.error(`Unexpected error updating cell in "${filePath}": ${error}`);
-        throw new Error(`Failed to update cell in "${filePath}" due to an unexpected error.`);
+        Logger.error(
+          `Unexpected error updating cell in "${filePath}": ${error}`,
+        );
+        throw new Error(
+          `Failed to update cell in "${filePath}" due to an unexpected error.`,
+        );
       }
     }
   }
@@ -190,7 +229,7 @@ export class FileUtils {
   public static appendRowToExcel(
     filePath: string,
     sheetName: string,
-    dataRows: (string | number | boolean | null)[][]
+    dataRows: (string | number | boolean | null)[][],
   ) {
     let newSheet;
     try {
@@ -198,11 +237,10 @@ export class FileUtils {
       const sheet = workbook.Sheets[sheetName];
       if (!sheet) throw new Error(`Sheet not found: ${sheetName}`);
 
-      const existingData: (string | number | boolean | null)[][] = xlsx.utils.sheet_to_json<
-        (string | number | boolean | null)[]
-      >(sheet, {
-        header: 1,
-      });
+      const existingData: (string | number | boolean | null)[][] =
+        xlsx.utils.sheet_to_json<(string | number | boolean | null)[]>(sheet, {
+          header: 1,
+        });
 
       // Push each new row (must itself be an array of cell values)
       for (const row of dataRows) {
@@ -215,10 +253,16 @@ export class FileUtils {
     } catch (error: unknown) {
       if (error instanceof Error) {
         Logger.error(`Error appending row in "${filePath}": ${error.message}`);
-        throw new Error(`Failed to append row in "${filePath}": ${error.message}`);
+        throw new Error(
+          `Failed to append row in "${filePath}": ${error.message}`,
+        );
       } else {
-        Logger.error(`Unexpected error appending row in "${filePath}": ${error}`);
-        throw new Error(`Failed to append row in "${filePath}" due to an unexpected error.`);
+        Logger.error(
+          `Unexpected error appending row in "${filePath}": ${error}`,
+        );
+        throw new Error(
+          `Failed to append row in "${filePath}" due to an unexpected error.`,
+        );
       }
     }
   }

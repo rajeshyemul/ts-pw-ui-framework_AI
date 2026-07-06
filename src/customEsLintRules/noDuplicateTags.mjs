@@ -14,7 +14,11 @@ const tagPrefixes = (process.env.TAG || "")
   .filter(Boolean);
 
 // File to store global tag state across ESLint runs
-const TAGS_CACHE_FILE = path.join(process.cwd(), "output", ".eslint-tags-cache.json");
+const TAGS_CACHE_FILE = path.join(
+  process.cwd(),
+  "output",
+  ".eslint-tags-cache.json",
+);
 
 // Function to read existing tags from cache
 function readTagsCache() {
@@ -47,13 +51,15 @@ export default createRule({
     type: "problem",
     docs: {
       description: "Disallow duplicate tags in test names across files",
-      recommended: true
+      recommended: true,
     },
     messages: {
-      duplicateTag: "Tag '{{tag}}' is duplicated. First occurrence in '{{file}}'.",
-      duplicateTagInFile: "Tag '{{tag}}' is already used in this file at line {{line}}."
+      duplicateTag:
+        "Tag '{{tag}}' is duplicated. First occurrence in '{{file}}'.",
+      duplicateTagInFile:
+        "Tag '{{tag}}' is already used in this file at line {{line}}.",
     },
-    schema: []
+    schema: [],
   },
 
   defaultOptions: [],
@@ -104,7 +110,9 @@ export default createRule({
 
           // Check if tag matches our configured prefixes
           if (tagPrefixes.length) {
-            const hasValidPrefix = tagPrefixes.some((prefix) => tag.startsWith(prefix.toUpperCase()));
+            const hasValidPrefix = tagPrefixes.some((prefix) =>
+              tag.startsWith(prefix.toUpperCase()),
+            );
             if (!hasValidPrefix) continue;
           }
 
@@ -117,8 +125,8 @@ export default createRule({
               messageId: "duplicateTagInFile",
               data: {
                 tag,
-                line: currentFileTags.get(tagKey).line
-              }
+                line: currentFileTags.get(tagKey).line,
+              },
             });
             continue;
           }
@@ -131,8 +139,8 @@ export default createRule({
               messageId: "duplicateTag",
               data: {
                 tag,
-                file: existing.filePath
-              }
+                file: existing.filePath,
+              },
             });
             continue;
           }
@@ -140,12 +148,12 @@ export default createRule({
           // Store this tag in current file tracking
           currentFileTags.set(tagKey, {
             filePath: currentFileName,
-            line: node.loc.start.line
+            line: node.loc.start.line,
           });
         }
-      }
+      },
     };
-  }
+  },
 });
 
 /**
@@ -160,7 +168,11 @@ function isTestFunction(node) {
     const object = node.callee.object;
     const property = node.callee.property;
 
-    if (object?.type === "Identifier" && object.name === "test" && property?.type === "Identifier") {
+    if (
+      object?.type === "Identifier" &&
+      object.name === "test" &&
+      property?.type === "Identifier"
+    ) {
       return ["only", "skip", "fixme", "fail"].includes(property.name);
     }
   }

@@ -1,6 +1,6 @@
 export enum Environments {
-  QA = 'QA',
-  DEV = 'DEV',
-  STAGE = 'STAGE',
-  PROD = 'PROD',
+  QA = "QA",
+  DEV = "DEV",
+  STAGE = "STAGE",
+  PROD = "PROD",
 }

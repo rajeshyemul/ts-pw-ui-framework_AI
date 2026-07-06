@@ -1,3 +1,3 @@
-export { PageActions } from './PageActions';
-export { UIActions } from './UIActions';
-export { LocatorFactory } from './LocatorFactory';
+export { PageActions } from "./PageActions";
+export { UIActions } from "./UIActions";
+export { LocatorFactory } from "./LocatorFactory";

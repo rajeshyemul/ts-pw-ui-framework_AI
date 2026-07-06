@@ -53,7 +53,9 @@ export class HomePage extends BasePage {
    * @returns {Promise<void>} A promise that resolves when the operation is complete.
    */
   private async focusRoomCatalog(): Promise<void> {
-    const roomsHeading = this.locatorByText(/^Our Rooms$/);
+    const roomsHeading = this.locator(
+      BookingHomePageLocators.ROOMS_SECTION_HEADING,
+    );
     await this.ui.element.scrollIntoView(roomsHeading);
     await this.expectUtils.expectElementToBeVisible(
       roomsHeading,

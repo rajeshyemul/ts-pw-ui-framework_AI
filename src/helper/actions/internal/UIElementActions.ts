@@ -1,7 +1,7 @@
-import { Locator, Page } from '@playwright/test';
-import { PageActions } from '../PageActions';
-import { LocatorFactory } from '../LocatorFactory';
-import { Logger } from '@helper/logger/Logger';
+import { Locator, Page } from "@playwright/test";
+import { PageActions } from "../PageActions";
+import { LocatorFactory } from "../LocatorFactory";
+import { Logger } from "@helper/logger/Logger";
 
 /**
  * UIElementActions - Advanced element interaction utilities.
@@ -23,18 +23,23 @@ export class UIElementActions {
   /**
    * Click an element with retry logic.
    */
-  public async click(input: string | Locator, maxRetries: number = 3): Promise<void> {
+  public async click(
+    input: string | Locator,
+    maxRetries: number = 3,
+  ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
-    
+
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       try {
         Logger.info(`Clicking element (attempt ${attempt}/${maxRetries})`);
         await locator.click({ timeout: 10000 });
-        Logger.info('Click successful');
+        Logger.info("Click successful");
         return;
       } catch (error) {
         if (attempt === maxRetries) {
-          Logger.error(`Failed to click after ${maxRetries} attempts: ${error}`);
+          Logger.error(
+            `Failed to click after ${maxRetries} attempts: ${error}`,
+          );
           throw error;
         }
         Logger.warn(`Click attempt ${attempt} failed, retrying...`);
@@ -48,7 +53,7 @@ export class UIElementActions {
    */
   public async doubleClick(input: string | Locator): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
-    Logger.info('Double clicking element');
+    Logger.info("Double clicking element");
     await locator.dblclick();
   }
 
@@ -57,8 +62,8 @@ export class UIElementActions {
    */
   public async rightClick(input: string | Locator): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
-    Logger.info('Right clicking element');
-    await locator.click({ button: 'right' });
+    Logger.info("Right clicking element");
+    await locator.click({ button: "right" });
   }
 
   /**
@@ -66,18 +71,21 @@ export class UIElementActions {
    */
   public async hover(input: string | Locator): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
-    Logger.info('Hovering over element');
+    Logger.info("Hovering over element");
     await locator.hover();
   }
 
   /**
    * Drag and drop
    */
-  public async dragAndDrop(source: string | Locator, target: string | Locator): Promise<void> {
+  public async dragAndDrop(
+    source: string | Locator,
+    target: string | Locator,
+  ): Promise<void> {
     const sourceLocator = LocatorFactory.getLocator(this.page, source);
     const targetLocator = LocatorFactory.getLocator(this.page, target);
-    
-    Logger.info('Performing drag and drop');
+
+    Logger.info("Performing drag and drop");
     await sourceLocator.dragTo(targetLocator);
   }
 
@@ -86,8 +94,8 @@ export class UIElementActions {
    */
   public async waitForElementState(
     input: string | Locator,
-    state: 'visible' | 'hidden' | 'attached' | 'detached',
-    timeout: number = 30000
+    state: "visible" | "hidden" | "attached" | "detached",
+    timeout: number = 30000,
   ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
     Logger.info(`Waiting for element state: ${state}`);
@@ -116,14 +124,17 @@ export class UIElementActions {
    */
   public async scrollIntoView(input: string | Locator): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
-    Logger.info('Scrolling element into view');
+    Logger.info("Scrolling element into view");
     await locator.scrollIntoViewIfNeeded();
   }
 
   /**
    * Get element attribute
    */
-  public async getAttribute(input: string | Locator, attribute: string): Promise<string | null> {
+  public async getAttribute(
+    input: string | Locator,
+    attribute: string,
+  ): Promise<string | null> {
     const locator = LocatorFactory.getLocator(this.page, input);
     const value = await locator.getAttribute(attribute);
     Logger.info(`Attribute ${attribute}: ${value}`);
@@ -155,7 +166,7 @@ export class UIElementActions {
    */
   public async focus(input: string | Locator): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
-    Logger.info('Focusing element');
+    Logger.info("Focusing element");
     await locator.focus();
   }
 
@@ -164,7 +175,7 @@ export class UIElementActions {
    */
   public async forceClick(input: string | Locator): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
-    Logger.info('Force clicking element');
+    Logger.info("Force clicking element");
     await locator.click({ force: true });
   }
 
@@ -173,7 +184,7 @@ export class UIElementActions {
    */
   public async clickAtPosition(
     input: string | Locator,
-    position: { x: number; y: number }
+    position: { x: number; y: number },
   ): Promise<void> {
     const locator = LocatorFactory.getLocator(this.page, input);
     Logger.info(`Clicking at position (${position.x}, ${position.y})`);
@@ -187,7 +198,7 @@ export class UIElementActions {
     const locator = LocatorFactory.getLocator(this.page, input);
     const text = await locator.textContent();
     Logger.info(`Element text: ${text}`);
-    return text?.trim() || '';
+    return text?.trim() || "";
   }
 
   /**
@@ -199,5 +210,4 @@ export class UIElementActions {
     Logger.info(`Found ${texts.length} text contents`);
     return texts.map((t) => t.trim());
   }
-
 }

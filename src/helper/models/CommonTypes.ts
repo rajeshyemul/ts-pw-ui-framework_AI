@@ -13,4 +13,4 @@ export type Link = {
   url?: string;
 };
 
-export type Severity = 'blocker' | 'critical' | 'normal' | 'minor' | 'trivial';
+export type Severity = "blocker" | "critical" | "normal" | "minor" | "trivial";

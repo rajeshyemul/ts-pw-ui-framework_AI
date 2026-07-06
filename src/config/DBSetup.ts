@@ -14,8 +14,8 @@ export class DBSetup {
       port: DBConstants.DB_PORT,
       options: {
         trustServerCertificate: true,
-        encrypt: true
-      }
+        encrypt: true,
+      },
     };
   }
 

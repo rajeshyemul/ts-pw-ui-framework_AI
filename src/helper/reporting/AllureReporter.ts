@@ -42,109 +42,109 @@ export class AllureReporter {
    * Uses the allure-js-commons runtime facade so metadata is emitted in the
    * format expected by the `allure-playwright` reporter.
    */
-static async attachDetails(meta: TestMetadataOptions): Promise<void> {
-  const testInfo = test.info();
+  static async attachDetails(meta: TestMetadataOptions): Promise<void> {
+    const testInfo = test.info();
 
-  const addAnnotation = (type: string, value: string) => {
-    const exists = testInfo.annotations.some(
-      (a) => a.type === type && a.description === value
-    );
+    const addAnnotation = (type: string, value: string) => {
+      const exists = testInfo.annotations.some(
+        (a) => a.type === type && a.description === value,
+      );
 
-    if (!exists) {
-      testInfo.annotations.push({ type, description: value });
-    }
-  };
+      if (!exists) {
+        testInfo.annotations.push({ type, description: value });
+      }
+    };
 
-  const handleSingle = async (
-    value: string | undefined,
-    allureFn: ((v: string) => PromiseLike<void>) | null,
-    type: string
-  ) => {
-    if (!value) return;
+    const handleSingle = async (
+      value: string | undefined,
+      allureFn: ((v: string) => PromiseLike<void>) | null,
+      type: string,
+    ) => {
+      if (!value) return;
 
-    if (allureFn) {
-      await allureFn(value);
-    }
-
-    addAnnotation(type, value);
-  };
-
-  const handleMultiple = async (
-    values: string[] | undefined,
-    allureFn: ((v: string) => PromiseLike<void>) | null,
-    type: string
-  ) => {
-    if (!values?.length) return;
-
-    for (const value of values) {
       if (allureFn) {
         await allureFn(value);
       }
+
       addAnnotation(type, value);
-    }
-  };
+    };
 
-  // ===== Core hierarchy =====
-  await handleSingle(meta.epic, allure.epic, "epic");
-  await handleSingle(meta.feature, allure.feature, "feature");
+    const handleMultiple = async (
+      values: string[] | undefined,
+      allureFn: ((v: string) => PromiseLike<void>) | null,
+      type: string,
+    ) => {
+      if (!values?.length) return;
 
-  if (meta.story) {
-    const stories = Array.isArray(meta.story) ? meta.story : [meta.story];
-    await handleMultiple(stories, allure.story, "story");
-  }
-
-  await handleSingle(meta.severity, allure.severity, "severity");
-  await handleSingle(meta.owner, allure.owner, "owner");
-
-  if (meta.component) {
-    await allure.label("component", meta.component);
-    addAnnotation("allure:component", meta.component);
-  }
-
-  // ===== Tags =====
-  if (meta.tags?.length) {
-    await allure.tags(...meta.tags);
-    meta.tags.forEach((tag) => addAnnotation("allure:tag", tag));
-  }
-
-  // ===== Issues =====
-  if (meta.issues?.length) {
-    for (const issue of meta.issues) {
-      if (issue.url) {
-        await allure.issue(issue.url, issue.id);
-      } else {
-        await allure.label("issue", issue.id);
+      for (const value of values) {
+        if (allureFn) {
+          await allureFn(value);
+        }
+        addAnnotation(type, value);
       }
+    };
 
-      addAnnotation("allure:issue", issue.id);
+    // ===== Core hierarchy =====
+    await handleSingle(meta.epic, allure.epic, "epic");
+    await handleSingle(meta.feature, allure.feature, "feature");
+
+    if (meta.story) {
+      const stories = Array.isArray(meta.story) ? meta.story : [meta.story];
+      await handleMultiple(stories, allure.story, "story");
     }
-  }
 
-  // ===== TMS =====
-  if (meta.tmsLinks?.length) {
-    for (const tms of meta.tmsLinks) {
-      if (tms.url) {
-        await allure.tms(tms.url, tms.id);
-      } else {
-        await allure.label("tms", tms.id);
+    await handleSingle(meta.severity, allure.severity, "severity");
+    await handleSingle(meta.owner, allure.owner, "owner");
+
+    if (meta.component) {
+      await allure.label("component", meta.component);
+      addAnnotation("allure:component", meta.component);
+    }
+
+    // ===== Tags =====
+    if (meta.tags?.length) {
+      await allure.tags(...meta.tags);
+      meta.tags.forEach((tag) => addAnnotation("allure:tag", tag));
+    }
+
+    // ===== Issues =====
+    if (meta.issues?.length) {
+      for (const issue of meta.issues) {
+        if (issue.url) {
+          await allure.issue(issue.url, issue.id);
+        } else {
+          await allure.label("issue", issue.id);
+        }
+
+        addAnnotation("allure:issue", issue.id);
       }
-
-      addAnnotation("allure:tms", tms.id);
     }
-  }
 
-  // ===== Description =====
-  if (meta.description) {
-    await allure.description(meta.description);
-    addAnnotation("allure:description", meta.description);
-  }
+    // ===== TMS =====
+    if (meta.tmsLinks?.length) {
+      for (const tms of meta.tmsLinks) {
+        if (tms.url) {
+          await allure.tms(tms.url, tms.id);
+        } else {
+          await allure.label("tms", tms.id);
+        }
 
-  Logger.info(
-    `Allure metadata attached: ${meta.epic || ""} > ${meta.feature || ""} > ${
-      Array.isArray(meta.story) ? meta.story.join(", ") : meta.story || ""
-    }`
-  );
-}
+        addAnnotation("allure:tms", tms.id);
+      }
+    }
+
+    // ===== Description =====
+    if (meta.description) {
+      await allure.description(meta.description);
+      addAnnotation("allure:description", meta.description);
+    }
+
+    Logger.info(
+      `Allure metadata attached: ${meta.epic || ""} > ${meta.feature || ""} > ${
+        Array.isArray(meta.story) ? meta.story.join(", ") : meta.story || ""
+      }`,
+    );
+  }
 
   /**
    * Create a step in Allure report
@@ -165,7 +165,10 @@ static async attachDetails(meta: TestMetadataOptions): Promise<void> {
    * @param name - Screenshot name
    * @param screenshot - Buffer or path to screenshot
    */
-  static async attachScreenshot(name: string, screenshot: Buffer | string): Promise<void> {
+  static async attachScreenshot(
+    name: string,
+    screenshot: Buffer | string,
+  ): Promise<void> {
     try {
       let buffer: Buffer;
 
@@ -179,7 +182,7 @@ static async attachDetails(meta: TestMetadataOptions): Promise<void> {
 
       await test.info().attach(name, {
         body: buffer,
-        contentType: "image/png"
+        contentType: "image/png",
       });
 
       Logger.info(`Screenshot attached: ${name}`);
@@ -205,8 +208,13 @@ static async attachDetails(meta: TestMetadataOptions): Promise<void> {
       const fileSizeMB = stats.size / (1024 * 1024);
 
       if (fileSizeMB > 50) {
-        Logger.warn(`Video file too large (${fileSizeMB.toFixed(2)}MB), skipping attachment: ${videoPath}`);
-        await AllureReporter.attachText("video-location", `Video too large to attach. Location: ${videoPath}`);
+        Logger.warn(
+          `Video file too large (${fileSizeMB.toFixed(2)}MB), skipping attachment: ${videoPath}`,
+        );
+        await AllureReporter.attachText(
+          "video-location",
+          `Video too large to attach. Location: ${videoPath}`,
+        );
         return;
       }
 
@@ -214,7 +222,7 @@ static async attachDetails(meta: TestMetadataOptions): Promise<void> {
 
       await test.info().attach(name, {
         body: videoBuffer,
-        contentType: "video/webm"
+        contentType: "video/webm",
       });
 
       Logger.info(`Video attached: ${name} (${fileSizeMB.toFixed(2)}MB)`);
@@ -233,7 +241,7 @@ static async attachDetails(meta: TestMetadataOptions): Promise<void> {
     try {
       await test.info().attach(name, {
         body: content,
-        contentType: "text/plain"
+        contentType: "text/plain",
       });
 
       Logger.info(`Text attached: ${name}`);
@@ -253,7 +261,7 @@ static async attachDetails(meta: TestMetadataOptions): Promise<void> {
 
       await test.info().attach(name, {
         body: jsonString,
-        contentType: "application/json"
+        contentType: "application/json",
       });
 
       Logger.info(`JSON attached: ${name}`);
@@ -272,7 +280,7 @@ static async attachDetails(meta: TestMetadataOptions): Promise<void> {
     try {
       await test.info().attach(name, {
         body: html,
-        contentType: "text/html"
+        contentType: "text/html",
       });
 
       Logger.info(`HTML attached: ${name}`);
@@ -354,7 +362,10 @@ static async attachDetails(meta: TestMetadataOptions): Promise<void> {
    * @param name - Attachment name
    * @param data - Array of objects or CSV string
    */
-  static async attachCSV(name: string, data: Array<Record<string, unknown>> | string): Promise<void> {
+  static async attachCSV(
+    name: string,
+    data: Array<Record<string, unknown>> | string,
+  ): Promise<void> {
     try {
       let csvContent: string;
 
@@ -369,7 +380,7 @@ static async attachDetails(meta: TestMetadataOptions): Promise<void> {
 
       await test.info().attach(name, {
         body: csvContent,
-        contentType: "text/csv"
+        contentType: "text/csv",
       });
 
       Logger.info(`CSV attached: ${name}`);
@@ -387,7 +398,7 @@ static async attachDetails(meta: TestMetadataOptions): Promise<void> {
       Platform: process.platform,
       OS: process.arch,
       Environment: ConfigManager.getEnvironment(),
-      "Base URL": ConfigManager.getUiBaseUrl()
+      "Base URL": ConfigManager.getUiBaseUrl(),
     };
 
     Logger.info(`Environment Info: ${JSON.stringify(envInfo)}`);
@@ -396,11 +407,11 @@ static async attachDetails(meta: TestMetadataOptions): Promise<void> {
   /**
    * Add worker information to Allure report
    * This captures which worker (parallel process) executed the test
-   * 
+   *
    * USAGE:
    * In PageSetup.ts beforeEach hook:
    * await AllureReporter.addWorkerInfo(testInfo);
-   * 
+   *
    * This will display in Allure reports as a label showing:
    * - Worker number (0-indexed and 1-indexed)
    * - Process ID

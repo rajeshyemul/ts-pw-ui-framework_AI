@@ -11,7 +11,7 @@ import {
   subDays,
 } from "date-fns";
 import { toZonedTime } from "date-fns-tz";
-import { format as dateFnsFormat } from 'date-fns';
+import { format as dateFnsFormat } from "date-fns";
 
 export enum numberOfDayInWeek {
   MONDAY = 1,
@@ -326,15 +326,16 @@ export class DateUtils {
     return this.getDateInTimeZone(refDate, timeZone);
   }
 
-/**
- * Calculates the duration in seconds between two high-resolution time points.
- * @param startTime - The start time as a bigint.
- * @param endTime - The end time as a bigint.
- * @returns The duration in seconds as a number.
- */
-public static calculateDurationInSeconds(startTime: bigint, endTime: bigint): number {
-  return Number(endTime - startTime) / 1e9;
-}
-
-
+  /**
+   * Calculates the duration in seconds between two high-resolution time points.
+   * @param startTime - The start time as a bigint.
+   * @param endTime - The end time as a bigint.
+   * @returns The duration in seconds as a number.
+   */
+  public static calculateDurationInSeconds(
+    startTime: bigint,
+    endTime: bigint,
+  ): number {
+    return Number(endTime - startTime) / 1e9;
+  }
 }

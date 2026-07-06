@@ -1,6 +1,6 @@
-import { Page, test } from '@playwright/test';
-import { Logger } from '@helper/logger/Logger';
-import { AllureReporter } from './AllureReporter';
+import { Page, test } from "@playwright/test";
+import { Logger } from "@helper/logger/Logger";
+import { AllureReporter } from "./AllureReporter";
 
 /**
  * StepRunner - Enhanced step execution with error handling
@@ -25,7 +25,7 @@ export class StepRunner {
     options?: {
       screenshot?: boolean; // Take screenshot after step
       logResult?: boolean; // Log step result
-    }
+    },
   ): Promise<T> {
     const startTime = Date.now();
 
@@ -40,9 +40,11 @@ export class StepRunner {
       const duration = Date.now() - startTime;
       Logger.info(`STEP PASSED: ${stepName} (${duration}ms)`);
 
-      if (options?.logResult) {
+      if (options?.logResult && result !== undefined) {
         const resultStr =
-          typeof result === 'object' ? JSON.stringify(result, null, 2) : String(result);
+          typeof result === "object"
+            ? JSON.stringify(result, null, 2)
+            : String(result);
         Logger.info(`Step Result:\n${resultStr}`);
       }
 
@@ -63,7 +65,7 @@ export class StepRunner {
    * @param steps - Array of step definitions
    */
   static async runSequence(
-    steps: Array<{ name: string; action: () => Promise<any> }>
+    steps: Array<{ name: string; action: () => Promise<any> }>,
   ): Promise<void> {
     for (const step of steps) {
       await StepRunner.run(step.name, step.action);
@@ -76,7 +78,10 @@ export class StepRunner {
    * @param groupName - Group name
    * @param steps - Steps to execute
    */
-  static async group(groupName: string, steps: () => Promise<void>): Promise<void> {
+  static async group(
+    groupName: string,
+    steps: () => Promise<void>,
+  ): Promise<void> {
     await test.step(groupName, async () => {
       Logger.info(`📁 STEP GROUP: ${groupName}`);
       await steps();
@@ -94,7 +99,7 @@ export class StepRunner {
   static async runIf(
     condition: boolean,
     stepName: string,
-    stepBody: () => Promise<void>
+    stepBody: () => Promise<void>,
   ): Promise<void> {
     if (condition) {
       await StepRunner.run(stepName, stepBody);
@@ -113,7 +118,7 @@ export class StepRunner {
   static async runWithRetry(
     stepName: string,
     stepBody: () => Promise<void>,
-    maxRetries: number = 3
+    maxRetries: number = 3,
   ): Promise<void> {
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       try {
@@ -139,13 +144,16 @@ export class StepRunner {
   static async runWithScreenshot<T>(
     stepName: string,
     stepBody: () => Promise<T>,
-    page: Page
+    page: Page,
   ): Promise<T> {
     const result = await StepRunner.run(stepName, stepBody);
 
     try {
       const screenshot = await page.screenshot({ fullPage: true });
-      await AllureReporter.attachScreenshot(`${stepName}-screenshot`, screenshot);
+      await AllureReporter.attachScreenshot(
+        `${stepName}-screenshot`,
+        screenshot,
+      );
     } catch (error) {
       Logger.warn(`Could not capture screenshot for step: ${error}`);
     }
@@ -159,10 +167,12 @@ export class StepRunner {
    * @param steps - Array of step definitions
    */
   static async runParallel(
-    steps: Array<{ name: string; action: () => Promise<any> }>
+    steps: Array<{ name: string; action: () => Promise<any> }>,
   ): Promise<void> {
-    await test.step('Parallel Steps', async () => {
-      const promises = steps.map((step) => StepRunner.run(step.name, step.action));
+    await test.step("Parallel Steps", async () => {
+      const promises = steps.map((step) =>
+        StepRunner.run(step.name, step.action),
+      );
       await Promise.all(promises);
     });
   }
@@ -177,10 +187,13 @@ export class StepRunner {
   static async runWithTimeout<T>(
     stepName: string,
     stepBody: () => Promise<T>,
-    timeout: number = 30000
+    timeout: number = 30000,
   ): Promise<T> {
     const timeoutPromise = new Promise<never>((_, reject) => {
-      setTimeout(() => reject(new Error(`Step timeout after ${timeout}ms: ${stepName}`)), timeout);
+      setTimeout(
+        () => reject(new Error(`Step timeout after ${timeout}ms: ${stepName}`)),
+        timeout,
+      );
     });
 
     return await StepRunner.run(stepName, async () => {

@@ -24,10 +24,10 @@ export class PlaywrightConfigFactory {
    * Gets the root directory for reports.
    * @returns The path to the report root directory, which is determined by the REPORT_ROOT environment variable or defaults to a timestamped folder in the 'reports' directory.
    * This method ensures that each test run generates reports in a unique directory, preventing overwriting of previous reports and allowing for better organization and historical tracking of test results.
-   * If the REPORT_ROOT environment variable is not set, it creates a new directory with the current timestamp under the 'reports' folder in the current working directory.
+   * If the REPORT_ROOT environment variable is not set or is empty, it creates a new directory with the current timestamp under the 'reports' folder in the current working directory.
    */
   private static getReportRoot(): string {
-    if (!process.env.REPORT_ROOT) {
+    if (!process.env.REPORT_ROOT || process.env.REPORT_ROOT.trim() === "") {
       const timestamp = new Date()
         .toISOString()
         .replace(/[:.]/g, "-")

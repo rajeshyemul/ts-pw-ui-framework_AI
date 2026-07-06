@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 import { Browsers } from "@support/enums/config/Browsers";
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 export type Environment = "dev" | "qa" | "stage" | "prod" | "local";
 export type LogLevel = "debug" | "info" | "warn" | "error";
